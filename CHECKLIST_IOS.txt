@@ -1,0 +1,15 @@
+SCRIPTA 43 — collaudo su iPhone/iPad con dati di prova
+[ ] Build ios-verifica e build TestFlight completate.
+[ ] Avvio, logo, safe area, tastiera, modali conferma/annulla.
+[ ] Crea cantiere, associa soggetti, salva verbale, riapri app e verifica persistenza.
+[ ] Importa foto JPEG e HEIC, scatta foto; controlla orientamento e compressione.
+[ ] GPS con permessi concessi, negati, localizzazione disattivata.
+[ ] Firma landscape, conferma/annulla, ritorno portrait; verifica firma nel PDF.
+[ ] Genera PDF e condividi/salva in File; ripristina ZIP/JSON in archivio di prova.
+[ ] Ricevi archivio Google su iOS; verifica conteggi, foto e firme.
+[ ] Modifica iOS, ricevi su PC; modifica PC, ricevi su iOS.
+[ ] Offline e riavvio; successiva sincronizzazione.
+[ ] Conflitto contemporaneo: nessuna sovrascrittura automatica.
+[ ] Dopo quattro revisioni conferma tre ZIP attivi su Drive (Cloud 1.1).
+[ ] Aggiornamento TestFlight senza disinstallare: dati e configurazione preservati.
+[ ] Verifica memoria con archivio di dimensioni realistiche.

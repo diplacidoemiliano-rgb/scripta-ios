@@ -1,0 +1,80 @@
+SCRIPTA 43.0 — BETA iOS 1
+Progetto Swift / WKWebView — base applicativa SCRIPTA 42
+Compatibilita prevista: iPhone/iPad iOS 16 o successivo.
+
+1. PRIMA COMPILAZIONE (anche senza abbonamento Apple)
+- Estrai questo ZIP in una cartella Windows.
+- Crea un repository PRIVATO su https://github.com/new, es. scripta-ios.
+- Carica TUTTI i file della cartella estratta mantenendo le sottocartelle,
+  con codemagic.yaml e project.yml nella radice (non dentro una cartella aggiuntiva).
+  Puoi usare GitHub Desktop o il caricamento web. Includi Assets.xcassets e Web.
+- Registrati su https://codemagic.io, collega GitHub, aggiungi il repository
+  come applicazione e scegli la configurazione codemagic.yaml.
+- Esegui Start new build > branch main > ios-verifica. Oppure usa COMPILA_IOS.bat.
+- ios-verifica genera un'app simulatore NON installabile su iPhone; verifica la
+  compilazione Swift, il progetto Xcode e le risorse. Non esegue test UI.
+
+2. INSTALLAZIONE SU IPHONE TRAMITE TESTFLIGHT
+- Iscriviti ad Apple Developer Program (abbonamento annuale, richiesto per TestFlight).
+- In Certificates, Identifiers & Profiles registra un App ID esplicito:
+    it.progettointegrato.scripta.ios
+  Se non disponibile, scegli un identificativo unico e modifica SIA project.yml
+  SIA codemagic.yaml. Mantienilo invariato nelle successive release.
+- In App Store Connect crea l'app SCRIPTA (iOS) associata al Bundle ID.
+- Genera una App Store Connect API key di team con permessi appropriati per firma
+  e pubblicazione. Conserva file .p8, Key ID e Issuer ID in modo sicuro.
+- In Codemagic > Team settings > Integrations > Apple Developer Portal,
+  aggiungi l'integrazione con nome ESATTO SCRIPTA_ASC (oppure modifica YAML).
+- In Codemagic configura certificato Apple Distribution e provisioning profile
+  App Store per il Bundle ID, tramite Code signing identities. Segui le guide
+  ufficiali; non mettere certificati o chiavi nel repository.
+- In App Store Connect > TestFlight crea gruppo di test interno 'SCRIPTA Beta',
+  aggiungi gli utenti abilitati. Per esterni puo' essere necessaria la beta review.
+- Avvia ios-testflight da Codemagic o opzione 2 del BAT. La build produce IPA
+  firmato e tenta l'invio a TestFlight. Completa eventuali richieste Apple
+  (export compliance, metadati o autorizzazioni) in App Store Connect.
+- Installa TestFlight da App Store, accetta l'invito e installa SCRIPTA.
+- Non puoi installare semplicemente un IPA App Store aprendolo dal telefono.
+
+3. BAT DA WINDOWS
+- In Codemagic recupera Application ID e API access token (impostazioni account/team).
+- Esegui COMPILA_IOS.bat, inserisci ID, branch e modalita 1 o 2, poi token.
+- Il token e' richiesto in modo mascherato, non viene salvato dal BAT.
+- Il BAT avvia il build remoto dei file GIA' pubblicati sul branch indicato.
+  Non carica modifiche locali: prima di ogni build, commit/push su GitHub.
+- Il BAT non compila su Windows e non attende la fine del build; esito/artifact
+  sono nella dashboard Codemagic. Se il link non si apre, usa il build ID stampato.
+
+4. CLOUD E DATI
+- Non modificare Code.gs: conserva il deployment Cloud 1.1 con tre revisioni.
+- Prima di testare, scarica un backup ZIP manuale da PC e Android.
+- Su iOS: Centro backup > stesso URL /exec e chiave privata gia' configurati.
+- Nome dispositivo: iPhone. Prima connessione: RICEVI ARCHIVIO ONLINE.
+  Non pubblicare un archivio vuoto. Le modifiche concorrenti non vengono unite.
+- Per il primo test e' prudente usare un archivio separato o dati dimostrativi.
+- Sincronizzazione solo durante uso app; limite cloud ZIP 256 MiB invariato.
+- La chiave Google resta nella configurazione locale WebView, come nella v42;
+  non e' inclusa nel progetto. Non inserirla in GitHub o Codemagic.
+- Salvataggi manuali PDF/ZIP/JSON: menu iOS, scegli Salva su File oppure condividi.
+  Ripristino: selezione file standard iOS. Backup automatico in cartella locale
+  non implementato su iOS; usare Cloud diretto e copie manuali.
+
+5. STATO DELLA BETA
+- Dashboard v42, rubrica, verbali, compressione JS e anagrafica progetto mantenuti.
+- Foto: selettore file/fotocamera WebKit, non un picker Swift personalizzato.
+  HEIC e metadati EXIF dipendono da iOS; verificare foto reali e orientamento.
+- GPS CoreLocation, firma con richiesta rotazione iOS, export tramite share sheet.
+- Archivio locale IndexedDB / WKWebsiteDataStore persistente, file HTML in
+  Application Support. Persistenza dopo aggiornamento e riavvio da verificare.
+- La barra di stato viene nascosta; indicatore Home gestito da iOS, safe area
+  conservata per notch e gesture. iOS puo' mantenere visibile l'indicatore Home.
+- Controlli locali: parsing Swift (non typecheck iOS), sintassi JS, YAML/plist,
+  asset e ZIP. Nessun SDK iOS in questo ambiente; nessun IPA compilato o firmato.
+- Prima di usare dati reali, completare CHECKLIST_IOS.txt.
+
+RIFERIMENTI
+https://docs.codemagic.io/yaml-quick-start/building-a-native-ios-app/
+https://docs.codemagic.io/yaml-code-signing/signing-ios/
+https://docs.codemagic.io/yaml-publishing/distribution/
+https://docs.codemagic.io/rest-api/builds/
+https://developer.apple.com/programs/
